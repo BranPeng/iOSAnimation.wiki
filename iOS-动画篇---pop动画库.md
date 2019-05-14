@@ -246,51 +246,27 @@ float ElasticEaseOut(float p){
 |  图层 CALayer  |   释义  |
 |--------|--------|
 |   kPOPLayerBackgroundColor   |   背景色 |
-|--------|--------|
 |   kPOPLayerBounds   |   大小 |
-|--------|--------|
 |   kPOPLayerCornerRadius   |   圆角大小 |
-|--------|--------|
 |   kPOPLayerBorderWidth   |   宽度 |
-|--------|--------|
 |   kPOPLayerBorderColor   |   边框颜色 |
-|--------|--------|
 |   kPOPLayerOpacity   |   不透明度 |
-|--------|--------|
 |   kPOPLayerPosition   |   位置 |
-|--------|--------|
 |   kPOPLayerPositionX   |   位置x |
-|--------|--------|
 |   kPOPLayerPositionY   |   位置y |
-|--------|--------|
 |   kPOPLayerRotation   |   旋转 |
-|--------|--------|
 |   kPOPLayerRotationX   |   X轴旋转量 |
-|--------|--------|
 |   kPOPLayerRotationY   |   Y轴旋转量 |
-|--------|--------|
 |   kPOPLayerScaleX   |   X轴缩放量 |
-|--------|--------|
 |   kPOPLayerScaleXY   |   XY轴缩放量 |
-|--------|--------|
 |   kPOPLayerScaleY   |   Y轴缩放量 |
-|--------|--------|
 |   kPOPLayerSize   |   宽高的大小 |
-|--------|--------|
 |   kPOPLayerScaleY   |   Y轴缩放量 |
-|--------|--------|
 |   kPOPLayerTranslationX   |   X轴平移量 |
-|--------|--------|
 |   kPOPLayerTranslationXY   |   XY轴平移量 |
-|--------|--------|
 |   kPOPLayerTranslationY   |   Y轴平移量 |
-|--------|--------|
 |   kPOPLayerTranslationZ   |   Z轴平移量 |
-|--------|--------|
 |   kPOPLayerShadowColor   |   阴影颜色 |
-|--------|--------|
 |   kPOPLayerShadowOffset   |   阴影偏移大小 |
-|--------|--------|
 |   kPOPLayerShadowOpacity   |   阴影不透明度 |
-|--------|--------|
 |   kPOPLayerShadowRadius   |   阴影的圆角 |
