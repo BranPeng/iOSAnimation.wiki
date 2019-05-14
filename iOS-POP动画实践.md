@@ -1,6 +1,6 @@
 ### [Demo](https://github.com/summerxx27/XTAnimations)
 
-![](https://upload-images.jianshu.io/upload_images/1506501-2e24fc90339ba48d.gif?imageMogr2/auto-orient/strip%7CimageView2/2/w/320/format/webp)
+![](https://camo.githubusercontent.com/a8e6a0787687b716191d04f511ef989018478554/687474703a2f2f7777342e73696e61696d672e636e2f6c617267652f65366134333535636777316635747464716c71727667323038773068327836732e676966)
 
 **1.初始化**
 
