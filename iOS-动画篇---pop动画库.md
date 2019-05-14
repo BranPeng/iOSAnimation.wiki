@@ -276,6 +276,86 @@ float ElasticEaseOut(float p){
 |  图层 CAShapeLayer  |   释义  |
 |--------|--------|
 |   kPOPShapeLayerStrokeStart   |   起点端 |
-|   kPOPShapeLayerStrokeStart   |   起点端 |
-|   kPOPShapeLayerStrokeStart   |   起点端 |
-|   kPOPShapeLayerStrokeStart   |   起点端 |
+|   kPOPShapeLayerStrokeEnd   |   终点端 |
+|   kPOPShapeLayerStrokeColor   |   线条颜色 |
+|   kPOPShapeLayerFillColor   |   填充色 |
+|   kPOPShapeLayerLineWidth   |   线条的宽度（粗细） |
+
+
+|  NSLayoutConstraint  |   释义  |
+|--------|--------|
+|   kPOPLayoutConstraintConstant   |   约束值 |
+
+
+|  视图 UIView  |   释义  |
+|--------|--------|
+|   kPOPViewAlpha   |   透明度 |
+|   kPOPViewBackgroundColor   |   背景色 |
+|   kPOPViewBounds   |   大小 |
+|   kPOPViewCenter   |   中心点 |
+|   kPOPViewFrame   |   位置和大小 |
+|   kPOPViewScaleX   |   X轴的缩放量 |
+|   kPOPViewScaleXY   |   XY轴的缩放量 |
+|   kPOPViewScaleY   |   Y轴的缩放量 |
+|   kPOPViewSize   |   大小（比例） |
+
+|  滚动视图 UIScrollView  |   	释义  |
+|--------|--------|
+|   kPOPScrollViewContentOffset   |   内容滚动位置 |
+|   kPOPScrollViewContentSize   |   内容大小 |
+|   kPOPScrollViewZoomScale   |   缩放大小 |
+|   kPOPScrollViewContentInset   |   内边距 |
+|   kPOPScrollViewScrollIndicatorInsets   |   指示器内边距 |
+
+
+|  列表视图 UITableView  |   	释义  |
+|--------|--------|
+|   kPOPTableViewContentOffset   |   内容滚动位置 |
+|   kPOPTableViewContentSize   |   内容大小 |
+
+
+|  集合视图 UICollectionView  |   	释义  |
+|--------|--------|
+|   kPOPCollectionViewContentOffset   |   内容滚动位置 |
+|   kPOPCollectionViewContentSize   |   内容大小 |
+
+
+
+|  导航视图 UINavigationBar  |   	释义  |
+|--------|--------|
+|   kPOPNavigationBarBarTintColor   |   着色 |
+
+
+
+|  工具栏视图 UIToolbar  |   	释义  |
+|--------|--------|
+|   kPOPToolbarBarTintColor   |   着色 |
+
+
+
+|  导航视图 UITabBar  |   	释义  |
+|--------|--------|
+|   kPOPTabBarBarTintColor   |   着色 |
+
+
+|  标签视图 UILabel  |   	释义  |
+|--------|--------|
+|   kPOPLabelTextColor   |   文字颜色 |
+
+
+### 操作动画
+
+和核心动画一样，Pop 的动画提供了一样的操作动画的方式，你可以添加、删除、获取动画。在默认情况下，Pop 的动画执行完动画之后就被移除了，如果你设置动画的属性`removedOnCompletion`为NO的情况下，动画将被保留。
+
+
+* `-pop_addAnimation:forKey`:：添加动画，这里的 key 用来标识动画身份，后面如果需要获取该动画就有它的用处了。
+
+* `-pop_removeAllAnimations`：移除对象上所有动画
+
+* `-pop_removeAnimationForKey`:：通过 key 移除对象上指定动画
+
+* `-pop_animationKeys`：获取对象上所有的动画
+
+* `-pop_animationForKey`:通过 key 获取对象上指定动画
+
+
