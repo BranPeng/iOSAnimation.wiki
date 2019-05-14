@@ -270,3 +270,12 @@ float ElasticEaseOut(float p){
 |   kPOPLayerShadowOffset   |   阴影偏移大小 |
 |   kPOPLayerShadowOpacity   |   阴影不透明度 |
 |   kPOPLayerShadowRadius   |   阴影的圆角 |
+
+
+
+|  图层 CAShapeLayer  |   释义  |
+|--------|--------|
+|   kPOPShapeLayerStrokeStart   |   起点端 |
+|   kPOPShapeLayerStrokeStart   |   起点端 |
+|   kPOPShapeLayerStrokeStart   |   起点端 |
+|   kPOPShapeLayerStrokeStart   |   起点端 |
