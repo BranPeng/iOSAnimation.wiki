@@ -185,7 +185,7 @@ CAAnimation 是一个抽象动画类。 遵循着 CAMediaTiming 和 CAAciotn 两
     示例：
 
     我们接着上面的例子，将图层的圆角值做一些改变。
-    ```
+```
 @interface ViewController ()
 @property (strong, nonatomic)CALayer* colorLayer;
 @end
@@ -209,7 +209,7 @@ CAAnimation 是一个抽象动画类。 遵循着 CAMediaTiming 和 CAAciotn 两
    animation.autoreverses = YES;   // 执行逆动画    
    [self.colorLayer addAnimation:animation forKey:@"cornerRadius_animation"];
 }
-    ```
+```
     
 注：`animationWithKeyPath:` 所带的字符串表示需要修改的 layer 可动画的属性，不是随便写的字符串，一般常用的可动画属性如下：
 
