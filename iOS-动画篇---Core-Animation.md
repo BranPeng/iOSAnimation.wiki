@@ -179,12 +179,12 @@ CAAnimation 是一个抽象动画类。 遵循着 CAMediaTiming 和 CAAciotn 两
 
 顾名思义，属性动画（CAPropertyAnimation）类的是针对图层的一些可作动画的属性而言的，该类不能直接拿来使用，开发中通常使用其子类（这一点类似手势），如：CABasicAnimation 经典动画、CAKeyframeAnimation 关键帧动画、CASpringAnimation 弹性动画，基础动画的子类。
 
-    1. CABasicAnimation
-    CABasicAnimation 动画，需要我们为其提供两个状态值，一个是初始状态值，一个是终止状态值。一般来说，初始值都是图层最初的状态，当然，你也可以指定从初始状态到非终止状态的之间的任意时刻。
+1. CABasicAnimation
+CABasicAnimation 动画，需要我们为其提供两个状态值，一个是初始状态值，一个是终止状态值。一般来说，初始值都是图层最初的状态，当然，你也可以指定从初始状态到非终止状态的之间的任意时刻。
 
-    示例：
+示例：
 
-    我们接着上面的例子，将图层的圆角值做一些改变。
+我们接着上面的例子，将图层的圆角值做一些改变。
 ```
 @interface ViewController ()
 @property (strong, nonatomic)CALayer* colorLayer;
@@ -390,3 +390,4 @@ CASpringAnimation 通过几个物理相关属性来计算出图层执行的动�
 
 需要注意的是，动画组的动画时间取所有动画最短时间，超出时间的部分会立刻被停止，因此使用动画组的时候，最好是一些动画时间统一的组合，比如上面例子中，动画时间并非由某个动画来决定，而是由动画组来设置。
 
+* 过渡动画
