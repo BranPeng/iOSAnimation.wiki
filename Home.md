@@ -26,6 +26,8 @@ Welcome to the iOSAnimation wiki!
 
 [iOS 动画篇 - pop动画库](http://luoliang.online/2018/11/27/iOS-%E5%8A%A8%E7%94%BB%E7%AF%87-pop%E5%8A%A8%E7%94%BB%E5%BA%93/)
 
+[从CoreAnimation到Pop](https://www.jianshu.com/p/59ba5510cc26)
+
 ### Core Animation
 
 [iOS 动画篇 - Core Animation](http://luoliang.online/2018/11/19/iOS-%E5%8A%A8%E7%94%BB%E7%AF%87-Core-Animation/#%E5%A3%B0%E6%98%8E)
