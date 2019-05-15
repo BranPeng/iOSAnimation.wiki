@@ -23,3 +23,15 @@ Welcome to the iOSAnimation wiki!
 [Facebook POP 进阶指南](http://www.cocoachina.com/industry/20140704/9034.html)
 
 [POPChineseTranslation](https://github.com/k373379320/POPChineseTranslation)
+
+[iOS 动画篇 - pop动画库](http://luoliang.online/2018/11/27/iOS-%E5%8A%A8%E7%94%BB%E7%AF%87-pop%E5%8A%A8%E7%94%BB%E5%BA%93/)
+
+### Core Animation
+
+[iOS 动画篇 - Core Animation](http://luoliang.online/2018/11/19/iOS-%E5%8A%A8%E7%94%BB%E7%AF%87-Core-Animation/#%E5%A3%B0%E6%98%8E)
+
+[iOS Core Animation: Advanced Techniques中文译本](https://zsisme.gitbooks.io/ios-/content/index.html)
+
+[iOS 动画篇 - UIKit动画（一）](http://luoliang.online/2018/11/27/iOS-%E5%8A%A8%E7%94%BB%E7%AF%87-UIKit%E5%8A%A8%E7%94%BB/)
+
+[iOS 动画篇 - UIKit动画（二）](http://luoliang.online/2018/11/27/iOS-%E5%8A%A8%E7%94%BB%E7%AF%87-UIViewPropertyAnimator/)
