@@ -37,3 +37,5 @@ Welcome to the iOSAnimation wiki!
 [iOS 动画篇 - UIKit动画（一）](http://luoliang.online/2018/11/27/iOS-%E5%8A%A8%E7%94%BB%E7%AF%87-UIKit%E5%8A%A8%E7%94%BB/)
 
 [iOS 动画篇 - UIKit动画（二）](http://luoliang.online/2018/11/27/iOS-%E5%8A%A8%E7%94%BB%E7%AF%87-UIViewPropertyAnimator/)
+
+[Animating Custom Layer Properties](https://www.objc.io/issues/12-animations/animating-custom-layer-properties/)
