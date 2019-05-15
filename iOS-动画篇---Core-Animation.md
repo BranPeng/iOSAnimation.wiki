@@ -219,8 +219,13 @@ CAAnimation 是一个抽象动画类。 遵循着 CAMediaTiming 和 CAAciotn 两
 |   transform.scale.x	   |   宽的比例  |   @(0.5)   |
 |   transform.scale.y   |   高的比例 |   @(0.5)   |
 |   opacity   |   透明度	 |   @(0.5)   |
-|   opacity   |   透明度	 |   @(0.5)   |
-|   opacity   |   透明度	 |   @(0.5)   |
-|   opacity   |   透明度	 |   @(0.5)   |
-|   opacity   |   透明度	 |   @(0.5)   |
-|   opacity   |   透明度	 |   @(0.5)   |
+|   cornerRadius   |   圆角的设置	 |   @(50)   |
+|   transform.rotation.x   |   围绕x轴旋转 |   @(M_PI)   |
+|   transform.rotation.y   |   围绕y轴旋转 |   @(M_PI)  |
+|   transform.rotation.z   |   围绕z轴旋转 |   @(M_PI)   |
+|   strokeStart   |   结合CAShapeLayer使用 |   赋值多变   |
+|   strokeEnd   |   结合CAShapeLayer使用	 |   赋值都变   |
+|   bounds   |   大小，中心不变 |   [NSValue valueWithCGRect:CGRectMake(0, 0, 100, 100)];   |
+|   position   |   位置(中心点的改变) |   [NSValue valueWithCGPoint:CGPointMake(100, 100)];   |
+|   contents   |   内容	 |  比如UIImageView的图片 imageAnima.toValue = (id)[UIImage imageNamed:@”imageName”].CGImage;  |
+|   ……   |    	 |       |
