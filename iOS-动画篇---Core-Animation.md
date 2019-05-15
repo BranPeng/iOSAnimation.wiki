@@ -219,3 +219,8 @@ CAAnimation 是一个抽象动画类。 遵循着 CAMediaTiming 和 CAAciotn 两
 |   transform.scale.x	   |   宽的比例  |   @(0.5)   |
 |   transform.scale.y   |   高的比例 |   @(0.5)   |
 |   opacity   |   透明度	 |   @(0.5)   |
+|   opacity   |   透明度	 |   @(0.5)   |
+|   opacity   |   透明度	 |   @(0.5)   |
+|   opacity   |   透明度	 |   @(0.5)   |
+|   opacity   |   透明度	 |   @(0.5)   |
+|   opacity   |   透明度	 |   @(0.5)   |
