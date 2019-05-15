@@ -358,4 +358,136 @@ float ElasticEaseOut(float p){
 
 * `-pop_animationForKey`:通过 key 获取对象上指定动画
 
+### 动画过程事件
 
+在核心动画中，你可以通过设置动画代理来获取到动画开始和结束事件。同样的，你可以设置 Pop 动画的代理以此来获取动画的开始和结束。除此之外，Pop 动画还提供了另外两个事件--到达或超出预期值以及动画过程中的每一帧。
+
+* `-pop_animationDidStart:`：动画开始事件
+
+* `-pop_animationDidStop:finished:`：动画结束事件
+
+* `-pop_animationDidReachToValue:`：动画到达或超出预期值
+
+* `-pop_animationDidApply:`：动画过程中每一帧的更新都会调用
+
+在核心动画中，你可能只能通过代理的方式获取到动画的过程事件，就像上面那种，但是这种方式的缺点就是一旦动画繁多时，就要做特别的区分。在 UIView 动画块中，似乎就意识到代理方法的缺陷，采用了block块的形式来回调动画过程事件，这让我们可以一个动画对应一个动画事件。
+
+Pop 动画库中，不仅提供了代理模式的事件回调，而且也提供了block块的回调方法。
+
+```
+@property (copy, nonatomic) void (^animationDidStartBlock)(POPAnimation *anim);
+
+@property (copy, nonatomic) void (^animationDidReachToValueBlock)(POPAnimation *anim);
+
+@property (copy, nonatomic) void (^completionBlock)(POPAnimation *anim, BOOL finished);
+
+@property (copy, nonatomic) void (^animationDidApplyBlock)(POPAnimation *anim);
+```
+
+### 动画的实例
+
+本节通过几个小示例来演示 Pop 动画的组合使用。
+
+* 列表的开合
+
+![](https://upload-images.jianshu.io/upload_images/1167313-a8b1cf6210f935c1.gif?imageMogr2/auto-orient/strip%7CimageView2/2/w/320/format/webp)
+
+我们要实现上面那种样式的效果。仔细观察动图，你就可以发现，这种效果是使用了弹性动画和基础动画而已。总共有三根线，顶部和底部的线做了中心点位置的移动以及进行了旋转，中线仅仅做了显示隐藏动画。接下来，我们来实现这种效果。
+
+首先是三根线，建议使用图层 CALayer 来做线条。排版的方式很多种，你可以将其放在一个视图中，例如 UIButton。
+
+![](https://upload-images.jianshu.io/upload_images/1167313-ccae75b77d527920.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/160/format/webp)
+
+我们来做第一根线条的动画，之前说了顶部的线条有两种动画，一种是旋转另一种是中心点的位移。
+
+旋转动画：
+
+```
+POPSpringAnimation *transformTopAnimation = [POPSpringAnimation animationWithPropertyNamed:kPOPLayerRotation];
+transformTopAnimation.toValue = @(M_PI_4);
+transformTopAnimation.springBounciness = 20.f;
+transformTopAnimation.springSpeed = 20;
+transformTopAnimation.dynamicsTension = 1000;
+[self.topLayer pop_addAnimation:transformTopAnimation forKey:@"rotateTopAnimation"];
+```
+
+![](https://upload-images.jianshu.io/upload_images/1167313-c61ecbe775fa83e0.gif?imageMogr2/auto-orient/strip%7CimageView2/2/w/320/format/webp)
+
+移动中心点动画
+
+```
+CGPoint center = CGPointMake(CGRectGetMidX(self.bounds), CGRectGetMidY(self.bounds));
+POPBasicAnimation *positionTopAnimation = [POPBasicAnimation animationWithPropertyNamed:kPOPLayerPosition];
+positionTopAnimation.toValue = [NSValue valueWithCGPoint:center];
+positionTopAnimation.duration = 0.3;
+[self.topLayer pop_addAnimation:positionTopAnimation forKey:@"positionTopAnimation"];
+```
+
+![](https://upload-images.jianshu.io/upload_images/1167313-f655e06053fb6a0e.gif?imageMogr2/auto-orient/strip%7CimageView2/2/w/320/format/webp)
+
+同样的，我们给底部线条加上类似的动画效果，当然，旋转的方向和顶部的是相反的。加完之后的效果如下图：
+
+![](https://upload-images.jianshu.io/upload_images/1167313-1a2d3b6d10870e21.gif?imageMogr2/auto-orient/strip%7CimageView2/2/w/320/format/webp)
+
+接下来就是对中间视图的隐藏动画了。
+
+```
+POPBasicAnimation *fadeAnimation = [POPBasicAnimation animationWithPropertyNamed:kPOPLayerOpacity];
+fadeAnimation.toValue = @(0);
+fadeAnimation.duration = 0.3;
+[self.middleLayer pop_addAnimation:fadeAnimation forKey:@"fadeAnimation"];
+```
+
+此时，动画效果已经基本完成。
+
+![](https://upload-images.jianshu.io/upload_images/1167313-69c6d1c7e61d6366.gif?imageMogr2/auto-orient/strip%7CimageView2/2/w/320/format/webp)
+
+至此我们已经完成了闭合效果，接下来要做的就是再次展开效果。使用的动画基本一致，只是该效果的思路和之前完全的相反的。大家可以自行添加尝试。
+
+* 衰减的球
+
+上面的例子演示了基础动画和弹性动画的结合使用。Pop 动画还有一个衰减动画，为了演示衰减动画效果，这次我们通过手势拖拽一个小球，松手之后让其动过衰减动画自行停止。
+
+首先依旧是前期的准备，我们定义一个视图，并为其添加上拖拽手势，在我们没有添加任何动画的时候是下面的效果：
+
+```
+- (void)handlePan:(UIPanGestureRecognizer *)recognizer{
+    CGPoint translation = [recognizer translationInView:self.view];
+    recognizer.view.center = CGPointMake(recognizer.view.center.x + translation.x,
+                                         recognizer.view.center.y + translation.y);
+    [recognizer setTranslation:CGPointMake(0, 0) inView:self.view];
+```
+
+![](https://upload-images.jianshu.io/upload_images/1167313-e855dbb909029e0e.gif?imageMogr2/auto-orient/strip%7CimageView2/2/w/320/format/webp)
+
+这次我们补上衰减动画：
+
+```
+- (void)handlePan:(UIPanGestureRecognizer *)recognizer{
+    CGPoint translation = [recognizer translationInView:self.view];
+    recognizer.view.center = CGPointMake(recognizer.view.center.x + translation.x,
+                                         recognizer.view.center.y + translation.y);
+    [recognizer setTranslation:CGPointMake(0, 0) inView:self.view];
+
+    if(recognizer.state == UIGestureRecognizerStateEnded) {
+        CGPoint velocity = [recognizer velocityInView:self.view];
+        POPDecayAnimation *positionAnimation = [POPDecayAnimation animationWithPropertyNamed:kPOPLayerPosition];
+        positionAnimation.velocity = [NSValue valueWithCGPoint:velocity];
+        [recognizer.view.layer pop_addAnimation:positionAnimation forKey:@"layerPositionAnimation"];
+    }
+}
+```
+
+![](https://upload-images.jianshu.io/upload_images/1167313-21f739a3a60d4bc6.gif?imageMogr2/auto-orient/strip%7CimageView2/2/w/320/format/webp)
+
+### 相关阅读
+
+[iOS 动画篇 - Core Animation](http://luoliang.online/2018/11/19/iOS-%E5%8A%A8%E7%94%BB%E7%AF%87-Core-Animation/) 
+
+[iOS 动画篇 - UIKit动画（一）](http://luoliang.online/2018/11/27/iOS-%E5%8A%A8%E7%94%BB%E7%AF%87-UIKit%E5%8A%A8%E7%94%BB/)
+
+[iOS 动画篇 - UIKit动画（二）](http://luoliang.online/2018/11/27/iOS-%E5%8A%A8%E7%94%BB%E7%AF%87-UIViewPropertyAnimator/)
+
+[iOS动画篇 - pop动画库](http://luoliang.online/2018/11/27/iOS-%E5%8A%A8%E7%94%BB%E7%AF%87-pop%E5%8A%A8%E7%94%BB%E5%BA%93/)
+
+[从CoreAnimation到Pop]()
