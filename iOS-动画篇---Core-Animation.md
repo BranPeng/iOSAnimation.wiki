@@ -212,3 +212,10 @@ CAAnimation 是一个抽象动画类。 遵循着 CAMediaTiming 和 CAAciotn 两
     ```
     
 注：`animationWithKeyPath:` 所带的字符串表示需要修改的 layer 可动画的属性，不是随便写的字符串，一般常用的可动画属性如下：
+
+| key  |   说明  |  使用样例  |
+|--------|--------|--------|
+|   transform.scale   |   缩放 |   @(0.5)    |
+|   transform.scale.x	   |   宽的比例  |   @(0.5)   |
+|   transform.scale.y   |   高的比例 |   @(0.5)   |
+|   opacity   |   透明度	 |   @(0.5)   |
