@@ -229,3 +229,164 @@ CAAnimation 是一个抽象动画类。 遵循着 CAMediaTiming 和 CAAciotn 两
 |   position   |   位置(中心点的改变) |   [NSValue valueWithCGPoint:CGPointMake(100, 100)];   |
 |   contents   |   内容	 |  比如UIImageView的图片 imageAnima.toValue = (id)[UIImage imageNamed:@”imageName”].CGImage;  |
 |   ……   |    	 |       |
+
+
+动画开始和完成事件
+
+和隐式动画中的完成回调不同，CAAnimation 采用了委托模式，因此你如果需要处理动画的开始和完成事件时，你需要完成 CAAnimationDelegate 的代理方法：
+```
+- (void)animationDidStart:(CAAnimation *)anim;
+- (void)animationDidStop:(CAAnimation *)anim finished:(BOOL)flag;
+```
+
+其中 flag 标识了动画是否是正常结束。另外，事件传递不是完成block块，而是采用委托模式会带来一个问题，就是你有多个动画时，你需要判断当前是那个图层的动画事件。
+
+这里提供两个用来区别的方案。一种就是在添加动画时，`-addAnimation:forKey:` 设置每个动画对应不同的key值，然后通过 `animationKeys` 获取到图层上所有的动画key，然后对每个图层循环所有建，通过 `-animationForKey:` 找到结果。显然这种是非常的麻烦的方式。好在 `CAAnimation` 实现了 KVC 协议，我们可以像使用字典一样，随意的存取属性。
+
+示例：
+
+我们将图层在完成动画之后，进行背景色的更改。
+
+```
+@interface ViewController ()
+<
+    CAAnimationDelegate
+>
+@property (strong, nonatomic)CALayer* colorLayer;
+@end
+
+@implementation ViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+
+    self.colorLayer = [CALayer layer];
+    self.colorLayer.frame = CGRectMake(50.0f, 50.0f, 100.0f, 100.0f);
+    self.colorLayer.backgroundColor = [UIColor blueColor].CGColor;
+    [self.view.layer addSublayer:self.colorLayer];  
+}
+
+-(void)touchesEnded:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event{
+	
+   CABasicAnimation* animation = [CABasicAnimation animationWithKeyPath:@"cornerRadius"];
+   animation.toValue = @(self.colorLayer.bounds.size.height/2.0);
+   animation.duration = 2;
+   animation.autoreverses = YES;   // 执行逆动画     
+   animation.delegate = self;
+   // 将视图附加到动画上     
+   [animation setValue:self.colorLayer forKey:@"colorLayer"];
+   [self.colorLayer addAnimation:animation forKey:@"cornerRadius_animation"];
+}
+
+// 动画结束事件  
+-(void)animationDidStop:(CAAnimation *)anim finished:(BOOL)flag{
+	// 通过key值，取回附加的视图  	
+   CALayer* layer = [anim valueForKey:@"colorLayer"];
+   layer.backgroundColor = UIColor.redColor.CGColor;
+}
+```
+
+2. CAKeyframeAnimation
+
+相比于经典动画关注于起始和终止的状态值，关键帧动画更注重整个动画过程中多个关键点的状态，因此关键帧动画需要一连串的值来做动画，你甚至可以说，经典动画是关键动画的一种。
+```
+-(void)touchesEnded:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event{
+    CAKeyframeAnimation* animation = [CAKeyframeAnimation animationWithKeyPath:@"backgroundColor"];
+    animation.duration = 4;
+    animation.values = @[
+                         (__bridge id)UIColor.blueColor.CGColor,
+                         (__bridge id)UIColor.redColor.CGColor,
+                         (__bridge id)UIColor.yellowColor.CGColor,
+                         (__bridge id)UIColor.greenColor.CGColor,
+                         (__bridge id)UIColor.blueColor.CGColor
+                         ];
+    [self.colorLayer addAnimation:animation forKey:nil];
+}
+```
+
+上述例子演示了给予关键帧动画的关键位置的数组值，实际上，关键帧还可以是无数个位置，如果此时的动画属性是针对位置一类的，我们就可以将这些关键帧看作是路径，这就演变出了另一种方式做动画，即 `path`。
+
+下面通过移动图层来演示这种方式的关键帧动画：
+
+```
+-(void)touchesEnded:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event{
+	CAKeyframeAnimation* animation = [CAKeyframeAnimation animationWithKeyPath:@"position"];
+   animation.duration = 4.0;
+   // 关键帧路径
+   animation.path = self.path.CGPath;
+   [self.imageLayer addAnimation:animation forKey:nil];
+}
+```
+
+我们的飞船可以沿着关键路径进行移动，但是我们发现飞船的方向一直是横向的，就如最初设置的方向，而不是指向曲线切线的方向。好在苹果发现了这一点，并且给 CAKeyFrameAnimation 添加了一个 rotationMode 的属性，设置它为常量 kCAAnimationRotateAuto，图层将会根据曲线的切线自动旋转。
+
+```
+-(void)touchesEnded:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event{
+   CAKeyframeAnimation* animation = [CAKeyframeAnimation animationWithKeyPath:@"position"];
+   animation.duration = 4.0;
+   animation.path = self.path.CGPath;
+   animation.rotationMode = kCAAnimationRotateAuto;
+   [self.imageLayer addAnimation:animation forKey:nil];
+}
+```
+
+3. CASpringAnimation
+
+CABasicAnimation 动画的子类，可以实现弹性动画。这个动画是在 iOS9 之后才出现的，UIView 有其对应的动画块。
+
+CASpringAnimation 通过几个物理相关属性来计算出图层执行的动画效果。这些属性如下：
+
+`mass`：质量，影响惯性、拉伸幅度
+
+`stiffness`：刚度系数，刚度系数越大，形变产生的力就越大，运动越快
+
+`damping`：阻尼系数，阻止弹簧伸缩的系数，阻尼系数越大，停止越快
+
+`initialVelocity`：初始速率
+
+`settlingDuration`：（只读）结算时间，根据当前的动画参数估算弹簧动画到停止时的时间
+
+```
+-(void)touchesEnded:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event{
+    CASpringAnimation *animation = [CASpringAnimation animationWithKeyPath:@"position.y"];
+    animation.damping = 5;                 // 阻尼系数
+    animation.stiffness = 100;             // 刚度系数
+    animation.mass = 1;                    // 质量
+    animation.initialVelocity = 0;         // 初始速率
+    animation.duration = animation.settlingDuration;  //结束时间
+    animation.fromValue = @(self.subLayer.position.y);
+    animation.toValue = @(self.subLayer.position.y+100);
+    animation.removedOnCompletion = NO;
+    animation.fillMode = kCAFillModeForwards;
+    [self.subLayer addAnimation:animation forKey:nil];
+}
+```
+
+注：动画并没会改变图层和视图的 frame，因此在执行完动画后，都默认被重置到最初的位置。如果你需要动画执行完之后保持当前的位置状态，可以设置 `removedOnCompletion` 为 NO，并设置 `fillMode` 模式为 `kCAFillModeForwards`。
+
+动画组
+
+之前提到的几个属性动画，都仅仅是作用于单一属性，但是如果我们需要几个动画一起作用到图层上，该怎么办呢？苹果为我们提供了一个组合动画 `CAAnimationGroup`,他是另一个继承 `CAAnimation` 的子类，和几个属性动画的父类同级，它只有一个属性 `animations` 数组，就是用来存放多个动画的。
+
+```
+-(void)touchesEnded:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event{
+    // 动画1
+    CABasicAnimation* animation1 = [CABasicAnimation animationWithKeyPath:@"transform.scale"];
+    animation1.toValue = @(0.5);
+    // 动画2
+    CABasicAnimation* animation2 = [CABasicAnimation animationWithKeyPath:@"transform.rotation.z"];
+    animation2.toValue = @(M_PI*2);
+    // 动画组
+    CAAnimationGroup* group = [CAAnimationGroup animation];
+    // 设置所有的动画的执行时间
+    group.duration = 1.5;
+    group.removedOnCompletion = NO;
+    group.fillMode = kCAFillModeForwards;
+    // 将所有动画都添加到组中
+    group.animations = @[animation1,animation2];
+    [self.subLayer addAnimation:group forKey:nil];
+}
+```
+
+需要注意的是，动画组的动画时间取所有动画最短时间，超出时间的部分会立刻被停止，因此使用动画组的时候，最好是一些动画时间统一的组合，比如上面例子中，动画时间并非由某个动画来决定，而是由动画组来设置。
+
