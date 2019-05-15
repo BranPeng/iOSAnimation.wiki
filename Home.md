@@ -41,3 +41,5 @@ Welcome to the iOSAnimation wiki!
 [Animating Custom Layer Properties](https://www.objc.io/issues/12-animations/animating-custom-layer-properties/)
 
 [iOS-Core-Animation-Advanced-Techniques(五)](http://www.cocoachina.com/ios/20150105/10829.html)
+
+[iOS-Core-Animation-Advanced-Techniques(三)](http://www.cocoachina.com/ios/20150105/10827.html)
