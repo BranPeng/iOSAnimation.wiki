@@ -43,3 +43,5 @@ Welcome to the iOSAnimation wiki!
 [iOS-Core-Animation-Advanced-Techniques(五)](http://www.cocoachina.com/ios/20150105/10829.html)
 
 [iOS-Core-Animation-Advanced-Techniques(三)](http://www.cocoachina.com/ios/20150105/10827.html)
+
+[直播送礼物动画NHGiftAnimationExample](https://github.com/nenhall/NHGiftAnimationExample/tree/master/NHGiftAnimationExample)
