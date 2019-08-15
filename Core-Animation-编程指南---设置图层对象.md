@@ -256,3 +256,50 @@ CALayer 包含几个属性可以用来配置阴影效果。阴影通过使图层
   * filters 属性包含一个数组，数组元素为仅能影响图层前景的过滤器。
   * backgroundFilters 属性包含一个数组，数组元素为仅能影响图层背景的过滤器。
   * compositingFilter 属性定义了图层的前景和背景内容如何被组合在一起。
+
+为了给图层添加过滤器，你必须定位、创建 CIFilter 对象，并在对象添加到图层之前将它配置好。 CIFilter 类包含几个用来定位可用 Core Image 过滤器的类方法，如 `filterWithName:` 。创建过滤器只是第一步，很多过滤器有定义过滤器如何修改图像的参数。例如，盒子模糊过滤器有一个输入半径的参数，该参数用于应用的过滤器的数量。作为过滤器配置过程的一部分，你应该始终提供这些参数的值。但是，一个不需要指定的常见参数是输入图像，它由图层本身提供。
+
+当向图层添加过滤器时，最好在过滤器添加到图层之前配置过滤器的参数。主要原因是：一旦将过滤器添加到图层上，你就不能 CIFilter 对象本身来修改它了。但是，在添加到图层之后，你可以使用图层的 `setValue:forKeyPath:`方法来修改。
+
+例 2-6 展示了如何创建收缩失真滤波器并将其应用到图层上。此滤镜向内收缩图层的源像素，最大程度地扭曲最靠近指定中心点的像素。注意在该例中你不需要指定过滤器的输入图像，因为图层的图像会被自动使用。
+
+例 2-6 对图层应用过滤器
+
+```
+CIFilter* aFilter = [CIFilter filterWithName:@"CIPinchDistortion"];
+[aFilter setValue:[NSNumber numberWithFloat:500.0] forKey:@"inputRadius"];
+[aFilter setValue:[NSNumber numberWithFloat:1.25] forKey:@"inputScale"];
+[aFilter setValue:[CIVector vectorWithX:250.0 Y:150.0] forKey:@"inputCenter"];
+ 
+myLayer.filters = [NSArray arrayWithObject:aFilter];
+```
+
+有关可用 Core Image 过滤器的信息，请参见[此处](https://developer.apple.com/library/archive/documentation/GraphicsImaging/Reference/CoreImageFilterReference/index.html#//apple_ref/doc/uid/TP40004346)。
+
+#### OS X 的视图图层重绘策略会影响性能
+
+在 OS X 里，图层支持视图支持几个不同的策略，用来决定何时更新底部图层的内容。因为原生 AppKit 绘制模型和由 Core Animation 介绍的方法是不同的，这些策略使你将老代码迁移到 Core Animation 技术上变得更加简单。你可以逐个视图地配置这些策略，以确保每个视图的最佳性能。
+
+每个视图都定义了 `layerContentsRedrawPolicy` 方法，用来返回是图图层的重绘策略。你可以使用 `setLayerContentsRedrawPolicy` 方法来设置策略。为了保持与传统绘图模型的兼容性，AppKit 默认情况下会将重绘策略设置为 `NSViewLayerContentsRedrawDuringViewResize`。但是，你可以将策略改为表 2-2 的任意一个值。注意推荐的重绘策略并不是默认的那个。
+
+表 2-2 OS X 视图的图层重绘策略
+
+|  策略  |   用法  |
+|--------|--------|
+|   NSViewLayerContentsRedrawOnSetNeedsDisplay   |   这是推荐的策略。用该策略，视图几何图形的改变不会自动造成视图去更新图层的内容。取而代之的是，拉伸和操纵图层的现有内容，以方便几何图形的更改。想强制视图重绘它自身，并更新图层的内容，你必须显示的调用图层的 `setNeedsDisplay` 方法。 该策略最接近于 Core Animation 图层的标准行为。但是，它不是默认策略，必须显式设置。 |
+|   NSViewLayerContentsRedrawDuringViewResize   |   这是默认的重绘策略。该策略通过无论何时视图几何图形改变，都会重新缓存图层的内容的方法，与传统 AppKit 绘制保持了最大的兼容性。该行为会造成视图的 `drawRect:` 方法在重新设置尺寸期间在 app 主线程多次调用。 |
+|   NSViewLayerContentsRedrawBeforeViewResize   |   使用该策略，在任何调整尺寸的操作之前，AppKit 以最终尺寸绘制图层，并缓存该位图。调整尺寸操作使用缓存位图作为起始图像，缩放它以适应旧的边界矩形。然后，它将位图动画化为最终尺寸。这种行为会导致视图内容在动画开始时出现拉伸或扭曲，在初始外观不重要或不明显的情况下效果会更好。 |
+|   NSViewLayerContentsRedrawNever   |   使用策略，即使调用 `setNeedsDisplay:` 方法，AppKit 也不会更新图层。此策略最适合内容从不改变的视图，以及视图大小很少改变(如果有的话)的视图。例如，你可以将它用于显示固定大小内容或背景元素的视图。
+ |
+
+视图重绘策略减轻了使用独立子图层来提高绘图性能的需要。在引入视图重绘策略之前，有些图层支持视图比需要的绘制频率更高，从而导致性能问题。解决这些性能问题的方法是使用子图层来呈现视图内容中不需要定期重绘的部分。随着重绘策略在 OS X v10.6 中的引入，现在建议将图层层支持视图的重绘策略设置为适当的值，而不是创建显式子图层结构。
+
+### 给图层添加自定义属性
+
+CAAnimation 和 CALayer 类延伸了键值编码约定来支持自定义属性。你可以使用该行为来给图层添加数据，然后使用你自定义的键来获取。你甚至可以给你的自定义属性关联事件，以至于当你改变属性时，可以执行响应的动画。
+
+有关如何设置和获取自定义属性的信息，请参见此处。有关向图层对象添加动作的信息，请参见[此处](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CoreAnimation_guide/ReactingtoLayerChanges/ReactingtoLayerChanges.html#//apple_ref/doc/uid/TP40004514-CH7-SW1)。
+
+### 打印图层支持视图的内容
+
+在打印过程中，图层会根据需要重新绘制其内容，以适应打印环境。Core Animation 通常在渲染到屏幕上时依赖于缓存的位图，但在打印时会重绘该内容。特别是，如果一个图层支持视图使用 `drawRect:` 方法来提供图层内容，Core Animation 在打印过程中再次调用 `drawRect:` 来生成打印的图层内容。
